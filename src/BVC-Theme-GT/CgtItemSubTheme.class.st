@@ -1,66 +1,66 @@
 Class {
-	#name : #CgtItemSubTheme,
-	#superclass : #BrGlamorousItemTheme,
+	#name : 'CgtItemSubTheme',
+	#superclass : 'BrGlamorousItemTheme',
 	#instVars : [
-		'theme'
+		'catalystTheme'
 	],
-	#category : #'BVC-Theme-GT'
+	#category : 'BVC-Theme-GT',
+	#package : 'BVC-Theme-GT'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 CgtItemSubTheme class >> theme: aTheme [
 	^ self new
 		theme: aTheme;
 		yourself
 ]
 
-
-{ #category : #private }
+{ #category : 'private' }
 CgtItemSubTheme >> contrastTintColor [
 	| aBackground aLuminance |
-	aBackground := theme default contentBackground blocResolveColorForTheme: theme.
-	aLuminance := (aBackground red * 0.2126)
-		+ (aBackground green * 0.7152)
-		+ (aBackground blue * 0.0722).
+	aBackground := catalystTheme default contentBackground
+			blocResolveColorForTheme: catalystTheme.
+	aLuminance := aBackground red * 0.2126 + (aBackground green * 0.7152)
+			+ (aBackground blue * 0.0722).
 	^ aLuminance < 0.5 ifTrue: [ Color white ] ifFalse: [ Color black ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CgtItemSubTheme >> defaultColor [
 	^ Color transparent
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CgtItemSubTheme >> deselectedColor [
 	^ Color transparent
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CgtItemSubTheme >> focusedBorderColor [
-	^ theme appearanceState themeColour alpha: 0.3
+	^ catalystTheme appearanceState themeColour alpha: 0.3
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CgtItemSubTheme >> hoveredColor [
 	^ self contrastTintColor alpha: 0.12
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CgtItemSubTheme >> pressedColor [
 	^ self contrastTintColor alpha: 0.16
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CgtItemSubTheme >> selectedColor [
-	^ theme appearanceState themeColour
+	^ catalystTheme appearanceState themeColour
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CgtItemSubTheme >> theme [
-	^ theme
+	^ catalystTheme
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 CgtItemSubTheme >> theme: aTheme [
-	theme := aTheme
+	catalystTheme := aTheme
 ]
